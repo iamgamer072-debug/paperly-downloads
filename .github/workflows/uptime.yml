@@ -46,6 +46,8 @@ jobs:
           probe "Paperly Docs website" "https://paperly-docs.pages.dev/version.json" "200"
           probe "Download page" "https://paperly-download.pages.dev/" "200"
           probe "Admin site" "https://paperly-admin.pages.dev/" "200 401"
+          probe "Docs admin site" "https://paperly-docs-admin.pages.dev/" "200 401"
+          probe "Docs live editing server" "https://paperly-docs-live.sheets-web.workers.dev/health" "200"
           probe "Accounts server (sign-in, plans, cloud)" "https://kumar-sheets-api.sheets-web.workers.dev/api/config" "200" -H "Origin: https://paperly-docs.pages.dev"
           if [ "${{ inputs.test_alarm }}" = "true" ]; then probe "TEST ALARM (not a real outage)" "https://paperly-docs.pages.dev/version.json" "599"; fi
           probe "Setup app list (GitHub download)" "https://github.com/${{ github.repository }}/releases/download/apps/manifest.json" "200" -L
