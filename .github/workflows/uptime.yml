@@ -41,9 +41,13 @@ jobs:
             if [[ " $ok " == *" $code "* ]]; then echo "OK    $name ($code)"
             else echo "DOWN  $name ($code)"; down="$down- **$name** answered $code: $url"$'\n'; fi
           }
-          # The Sheets and admin sites are behind a password until launch, so 401 means they're up.
+          # The Sheets, Points, Notes, Mail and admin sites are behind a password until launch, so 401 means they're up.
           probe "Paperly Sheets website" "https://excel-app1.pages.dev/" "200 401"
           probe "Paperly Docs website" "https://paperly-docs.pages.dev/version.json" "200"
+          probe "Paperly Points website" "https://paperly-points.pages.dev/" "200 401"
+          probe "Paperly Notes website" "https://paperly-notes.pages.dev/" "200 401"
+          probe "Paperly Mail website" "https://paperly-mail.pages.dev/" "200 401"
+          probe "Visitor counter (paperly-usage)" "https://paperly-usage.sheets-web.workers.dev/health" "200"
           probe "Download page" "https://paperly-download.pages.dev/" "200"
           probe "Admin site" "https://paperly-admin.pages.dev/" "200 401"
           probe "Docs admin site" "https://paperly-docs-admin.pages.dev/" "200 401"
